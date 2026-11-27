@@ -10,6 +10,22 @@ The launch product is intentionally narrower than the full product vision:
 
 > This repository is an interactive front-end product demo. All bookings, availability, commission figures, payments, analytics and operational actions are simulated.
 
+## Venue feedback built in
+
+A venue owner reviewed the demo and asked for seven things. Each one is now a working screen:
+
+| Request | Where in the demo |
+| --- | --- |
+| Set each hall's packages, facilities (available or not, included or charged), final customer prices and special services | VenueOS → Hall settings (`/venue-os/setup`) |
+| Three operator categories (clubs, event halls, hotels), each owning several halls with their own settings | VenueOS → Hall settings |
+| Edit the invoice and facilities when confirming a booking | VenueOS → Invoices (`/venue-os/invoice`) |
+| Customers pick facilities one by one, not only packages, and see the summed price | Hall page → Build your event (`/venue/royal-garden#packages`) |
+| Flash offers and fixed-period discounts | VenueOS → Offers (`/venue-os/offers`) |
+| Venue side secure and able to work offline; customer side online | Secure-session bar on every VenueOS screen, offline mode, Team → Security |
+| Money split table per item (base value, platform commission, payment provider share, hall net), editable at the final booking | VenueOS → Invoices |
+
+Hall photos are freely licensed images from Wikimedia Commons (`public/img`, listed on `/credits`). Pricing maths lives in `src/lib/pricing.ts` (tested in `tests/pricing.test.ts`), hall data in `src/lib/catalog.ts`, and the hall manager's edits and offers persist in the browser via `src/lib/venue-config.ts`.
+
 ## Pilot business model
 
 ### Customer
