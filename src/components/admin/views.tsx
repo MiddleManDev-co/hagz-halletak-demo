@@ -2,6 +2,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Stat } from '@/components/pilot-ui';
 import { DashHead } from '@/components/venue-os/views';
 import { venues } from '@/lib/venues';
+import { InvoiceTotal } from '@/components/hall/InvoiceTotal';
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
@@ -250,7 +251,9 @@ export function AdminBookings() {
               <tr key={ref} className="border-t border-line">
                 <td className="px-3 py-2 font-semibold text-navy">{venue}</td>
                 <td className="px-3 py-2">{customer}</td>
-                <td className="px-3 py-2">{format.number(total)}</td>
+                <td className="px-3 py-2">
+                  {ref === 'MTR-2031' ? <InvoiceTotal currency={false} /> : format.number(total)}
+                </td>
                 <td className="px-3 py-2">{t('source_dawwar')}</td>
                 <td className="px-3 py-2">
                   <Badge tone="green">{os('status_confirmed')}</Badge>

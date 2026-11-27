@@ -1,10 +1,10 @@
 import { use } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { InvoiceTotal } from '@/components/hall/InvoiceTotal';
 import { FlowList, Panel, Stat, StatusPill } from '@/components/pilot-ui';
 
-const FINAL_QUOTE = 148000;
 
 /** Ported from `commissionPage()` in dawwar-pilot.js. */
 export default function PilotCommissionPage({
@@ -16,8 +16,6 @@ export default function PilotCommissionPage({
   setRequestLocale(locale);
 
   const t = useTranslations('Pilot');
-  const v = useTranslations('Venue');
-  const format = useFormatter();
 
   return (
     <main className="mx-auto max-w-(--container-page) px-5 py-8">
@@ -31,7 +29,7 @@ export default function PilotCommissionPage({
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <Stat
               label={t('final_venue_value')}
-              value={v('price', { value: format.number(FINAL_QUOTE) })}
+              value={<InvoiceTotal />}
             />
             <Stat label={t('deposit')} value={t('received')} />
           </div>

@@ -62,7 +62,7 @@ export function Callout({ children }: { children: ReactNode }) {
 }
 
 /** Small labelled figure used in the commission and ops summaries. */
-export function Stat({ label, value }: { label: string; value: string }) {
+export function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="rounded-md border border-line bg-paper p-4">
       <small className="block text-xs text-muted">{label}</small>

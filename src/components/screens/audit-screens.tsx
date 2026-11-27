@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { DashHead } from '@/components/venue-os/views';
 import { Stat } from '@/components/pilot-ui';
+import { InvoiceTotal } from '@/components/hall/InvoiceTotal';
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
@@ -73,9 +74,9 @@ export function BookingDetailsScreen() {
     <>
       <DashHead title={t('booking_timeline')} subtitle={t('15_october_2027')} />
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Stat label={os('col_total')} value="148,000" />
-        <Stat label={t('deposit')} value="30,000" />
-        <Stat label={t('remaining')} value="118,000" />
+        <Stat label={os('col_total')} value={<InvoiceTotal currency={false} />} />
+        <Stat label={t('deposit')} value={<InvoiceTotal part="deposit" currency={false} />} />
+        <Stat label={t('remaining')} value={<InvoiceTotal part="balance" currency={false} />} />
       </div>
     </>
   );

@@ -1,11 +1,11 @@
 import { use } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { InvoiceTotal } from '@/components/hall/InvoiceTotal';
 import { Callout, Panel, StatusPill } from '@/components/pilot-ui';
 
 const BOOKING_REF = 'MTR-2031';
-const FINAL_QUOTE = 148000;
 
 /** Ported from `confirmedPage()` in dawwar-pilot.js. */
 export default function PilotConfirmedPage({
@@ -17,8 +17,6 @@ export default function PilotConfirmedPage({
   setRequestLocale(locale);
 
   const t = useTranslations('Pilot');
-  const v = useTranslations('Venue');
-  const format = useFormatter();
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
@@ -40,7 +38,7 @@ export default function PilotConfirmedPage({
         </div>
         <p className="mt-2 text-sm text-muted">
           Royal Garden · 15 Oct 2027 ·{' '}
-          {v('price', { value: format.number(FINAL_QUOTE) })}
+          <InvoiceTotal />
         </p>
 
         <Callout>{t('deposit_was_paid_directly_to_the_venue')}</Callout>

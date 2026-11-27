@@ -2,6 +2,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Stat } from '@/components/pilot-ui';
 import { VenueSecurityCard } from './hall-settings';
+import { InvoiceTotal } from '@/components/hall/InvoiceTotal';
 
 /** Heading block shared by every dashboard view (`.dash-head` in app.js). */
 export function DashHead({
@@ -260,9 +261,11 @@ export function VenueBookings() {
                 <td className="px-3 py-2 font-semibold text-navy">{ref}</td>
                 <td className="px-3 py-2">{customer}</td>
                 <td className="px-3 py-2">{date}</td>
-                <td className="px-3 py-2">{format.number(total)}</td>
                 <td className="px-3 py-2">
-                  {paid === null ? '—' : format.number(paid)}
+                  {ref === 'MTR-2031' ? <InvoiceTotal currency={false} /> : format.number(total)}
+                </td>
+                <td className="px-3 py-2">
+                  {ref === 'MTR-2031' ? <InvoiceTotal part="deposit" currency={false} /> : paid === null ? '—' : format.number(paid)}
                 </td>
                 <td className="px-3 py-2">
                   <span
