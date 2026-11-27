@@ -5,6 +5,7 @@
  * is modelled as keys here so the message catalogs stay the single source of
  * translated text.
  */
+import { photoUrl, type Setting } from './catalog';
 
 export const VENUE_AREAS = [
   'new-cairo',
@@ -35,6 +36,8 @@ export const AVAILABILITY_TONE: Record<
 
 export type Venue = {
   id: string;
+  /** Indoor, outdoor or both, for the search filter. */
+  setting: Setting;
   name: string;
   area: VenueArea;
   capacityMin: number;
@@ -53,12 +56,13 @@ export type Venue = {
   respondsInHours: number;
 };
 
-const photo = (id: string, w = 1400) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+/** Real hall photos (Wikimedia Commons, see public/img/credits.json). */
+const photo = (file: string) => photoUrl(file);
 
 export const venues: Venue[] = [
   {
     id: 'royal-garden',
+    setting: 'outdoor',
     name: 'Royal Garden',
     area: 'new-cairo',
     capacityMin: 250,
@@ -66,7 +70,7 @@ export const venues: Venue[] = [
     priceFrom: 145000,
     rating: 4.9,
     match: 92,
-    photo: photo('photo-1519167758481-83f550bb49b3'),
+    photo: photo('royal-garden.jpg'),
     availability: 'available',
     nextDate: '2027-10-15',
     features: ['outdoor', 'parking', 'bridal-room', 'valet'],
@@ -76,6 +80,7 @@ export const venues: Venue[] = [
   },
   {
     id: 'luma-hall',
+    setting: 'indoor',
     name: 'Luma Hall',
     area: 'new-cairo',
     capacityMin: 200,
@@ -83,7 +88,7 @@ export const venues: Venue[] = [
     priceFrom: 129000,
     rating: 4.8,
     match: 88,
-    photo: photo('photo-1507501336603-6e31db2be093'),
+    photo: photo('luma-hall.jpg'),
     availability: 'available',
     nextDate: '2027-10-15',
     features: ['indoor', 'stage', 'parking'],
@@ -93,6 +98,7 @@ export const venues: Venue[] = [
   },
   {
     id: 'nile-palace',
+    setting: 'both',
     name: 'Nile Palace',
     area: 'maadi',
     capacityMin: 300,
@@ -100,7 +106,7 @@ export const venues: Venue[] = [
     priceFrom: 135000,
     rating: 4.7,
     match: 84,
-    photo: photo('photo-1519225421980-715cb0215aed'),
+    photo: photo('nile-palace.jpg'),
     availability: 'hold',
     nextDate: '2027-10-16',
     features: ['nile-view', 'outdoor', 'parking'],
@@ -110,6 +116,7 @@ export const venues: Venue[] = [
   },
   {
     id: 'garden-37',
+    setting: 'outdoor',
     name: 'Garden 37',
     area: 'sheikh-zayed',
     capacityMin: 180,
@@ -117,7 +124,7 @@ export const venues: Venue[] = [
     priceFrom: 118000,
     rating: 4.7,
     match: 81,
-    photo: photo('photo-1478146896981-b80fe463b330'),
+    photo: photo('garden-37.jpg'),
     availability: 'available',
     nextDate: '2027-10-15',
     features: ['garden', 'sound', 'valet'],
@@ -127,6 +134,7 @@ export const venues: Venue[] = [
   },
   {
     id: 'palm-palace',
+    setting: 'indoor',
     name: 'Palm Palace',
     area: 'nasr-city',
     capacityMin: 350,
@@ -134,7 +142,7 @@ export const venues: Venue[] = [
     priceFrom: 158000,
     rating: 4.6,
     match: 79,
-    photo: photo('photo-1464366400600-7168b8af9bc3'),
+    photo: photo('palm-palace.jpg'),
     availability: 'confirm-required',
     nextDate: '2027-10-15',
     features: ['indoor', 'large-stage', 'parking'],
@@ -144,6 +152,7 @@ export const venues: Venue[] = [
   },
   {
     id: 'lake-house',
+    setting: 'outdoor',
     name: 'Lake House',
     area: 'new-cairo',
     capacityMin: 200,
@@ -151,13 +160,49 @@ export const venues: Venue[] = [
     priceFrom: 142000,
     rating: 4.8,
     match: 86,
-    photo: photo('photo-1507501336603-6e31db2be093'),
+    photo: photo('lake-house.jpg'),
     availability: 'booked',
     nextDate: '2027-10-22',
     features: ['lake-view', 'outdoor', 'bridal-room'],
     verified: true,
     updatedDaysAgo: 4,
     respondsInHours: 8,
+  },
+  {
+    id: 'cedar-hall',
+    setting: 'indoor',
+    name: 'Cedar Hall',
+    area: 'new-cairo',
+    capacityMin: 280,
+    capacityMax: 400,
+    priceFrom: 112000,
+    rating: 4.6,
+    match: 83,
+    photo: photo('cedar-hall.jpg'),
+    availability: 'available',
+    nextDate: '2027-10-15',
+    features: ['indoor', 'stage', 'parking'],
+    verified: true,
+    updatedDaysAgo: 1,
+    respondsInHours: 3,
+  },
+  {
+    id: 'palm-roof',
+    setting: 'outdoor',
+    name: 'Palm Roof Terrace',
+    area: 'nasr-city',
+    capacityMin: 120,
+    capacityMax: 220,
+    priceFrom: 88000,
+    rating: 4.5,
+    match: 72,
+    photo: photo('extra-6.jpg'),
+    availability: 'available',
+    nextDate: '2027-10-15',
+    features: ['outdoor', 'parking'],
+    verified: true,
+    updatedDaysAgo: 2,
+    respondsInHours: 6,
   },
 ];
 

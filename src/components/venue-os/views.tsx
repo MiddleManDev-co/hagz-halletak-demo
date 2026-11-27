@@ -1,6 +1,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Stat } from '@/components/pilot-ui';
+import { VenueSecurityCard } from './hall-settings';
 
 /** Heading block shared by every dashboard view (`.dash-head` in app.js). */
 export function DashHead({
@@ -225,6 +226,7 @@ const BOOKINGS = [
 
 export function VenueBookings() {
   const t = useTranslations('VenueOs');
+  const h = useTranslations('Hall');
   const format = useFormatter();
 
   return (
@@ -249,6 +251,7 @@ export function VenueBookings() {
                   {t(key)}
                 </th>
               ))}
+              <th className="px-3 py-2 text-start font-semibold">{h('col_invoice')}</th>
             </tr>
           </thead>
           <tbody>
@@ -271,6 +274,15 @@ export function VenueBookings() {
                   >
                     {t(status === 'hold' ? 'status_hold' : 'status_confirmed')}
                   </span>
+                </td>
+                <td className="px-3 py-2">
+                  {ref === 'MTR-2031' || ref === 'MTR-2017' ? (
+                    <Link href="/venue-os/invoice" className="font-semibold text-navy-3 underline">
+                      {h('open_invoice')}
+                    </Link>
+                  ) : (
+                    <span className="text-xs text-soft">{h('invoice_locked_short')}</span>
+                  )}
                 </td>
               </tr>
             ))}
@@ -407,6 +419,8 @@ export function VenueTeam() {
           </ul>
         </Card>
       </div>
+
+      <VenueSecurityCard />
     </>
   );
 }

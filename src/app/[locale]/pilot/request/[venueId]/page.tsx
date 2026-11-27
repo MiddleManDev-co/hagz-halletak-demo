@@ -7,6 +7,7 @@ import { getVenue, venues } from '@/lib/venues';
 import { notFound } from 'next/navigation';
 import { FlowList, Panel, StatusPill } from '@/components/pilot-ui';
 import { RequestForm } from '@/components/RequestForm';
+import { SelectionSummary } from '@/components/hall/SelectionSummary';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -52,6 +53,7 @@ export default function PilotRequestPage({
           <p className="mt-2 text-sm text-muted">
             {t('dawwar_sends_a_structured_request_to_the')}
           </p>
+          <SelectionSummary hallId={venue.id} />
           <RequestForm venueId={venue.id} />
         </Panel>
 

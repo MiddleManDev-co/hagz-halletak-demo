@@ -14,6 +14,8 @@ export type NavItem = {
   icon: string;
   /** Key inside the `PersonaUi` message namespace. */
   labelKey: string;
+  /** Shown in the sidebar only, to keep the top bar on one line. */
+  sidebarOnly?: boolean;
 };
 
 export const PERSONA_NAV: Record<Persona, NavItem[]> = {
@@ -29,9 +31,12 @@ export const PERSONA_NAV: Record<Persona, NavItem[]> = {
     { href: '/venue-os', icon: '⌂', labelKey: 'today' },
     { href: '/venue-os/calendar', icon: '▦', labelKey: 'dates' },
     { href: '/venue-os/leads', icon: '◎', labelKey: 'requests' },
-    { href: '/venue-os/visits', icon: '◷', labelKey: 'visits_2' },
-    { href: '/venue-os/bookings', icon: '✓', labelKey: 'bookings' },
-    { href: '/venue-os/team', icon: '♙', labelKey: 'team' },
+    { href: '/venue-os/visits', icon: '◷', labelKey: 'visits_2', sidebarOnly: true },
+    { href: '/venue-os/bookings', icon: '✓', labelKey: 'bookings', sidebarOnly: true },
+    { href: '/venue-os/invoice', icon: '₤', labelKey: 'invoices' },
+    { href: '/venue-os/setup', icon: '⚙', labelKey: 'hall_settings' },
+    { href: '/venue-os/offers', icon: '%', labelKey: 'offers' },
+    { href: '/venue-os/team', icon: '♙', labelKey: 'team', sidebarOnly: true },
   ],
   admin: [
     { href: '/pilot/ops', icon: '⌂', labelKey: 'operations' },

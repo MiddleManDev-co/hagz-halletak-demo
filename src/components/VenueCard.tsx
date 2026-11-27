@@ -6,6 +6,9 @@ import { Link } from '@/i18n/navigation';
 import { useDemoState } from '@/lib/demo-state';
 import { AVAILABILITY_TONE, type Venue } from '@/lib/venues';
 import { freshness } from '@/lib/freshness';
+import { bestOffer } from '@/lib/pricing';
+import { useVenueConfig } from '@/lib/venue-config';
+import { OfferBadge } from './hall/OfferBadge';
 
 const TONE_CLASS = {
   green: 'bg-status-green-bg text-status-green',
@@ -22,6 +25,9 @@ export function VenueCard({ venue }: { venue: Venue }) {
   const shortlisted = shortlist.includes(venue.id);
   const tone = TONE_CLASS[AVAILABILITY_TONE[venue.availability]];
   const fresh = freshness(venue.updatedDaysAgo);
+  const h = useTranslations('Hall');
+  const { offers } = useVenueConfig();
+  const offer = bestOffer(offers, venue.id, '2027-10-15');
 
   return (
     <article className="overflow-hidden rounded-md border border-line bg-paper shadow-card transition-shadow hover:shadow-card-lg">
@@ -33,6 +39,11 @@ export function VenueCard({ venue }: { venue: Venue }) {
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover"
         />
+        {offer && (
+          <span className="absolute end-3 top-3">
+            <OfferBadge offer={offer} />
+          </span>
+        )}
         {venue.verified && (
           <span className="absolute start-3 top-3 rounded-full bg-paper/95 px-2.5 py-1 text-xs font-semibold text-navy">
             {t('verified')}
@@ -72,6 +83,9 @@ export function VenueCard({ venue }: { venue: Venue }) {
         </div>
 
         <ul className="mt-3 flex flex-wrap gap-1.5">
+          <li className="rounded-full bg-status-blue-bg px-2.5 py-1 text-xs font-semibold text-status-blue">
+            {h(`setting_${venue.setting}`)}
+          </li>
           {venue.features.map((feature) => (
             <li
               key={feature}

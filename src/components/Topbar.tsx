@@ -41,12 +41,14 @@ export function Topbar({ locale }: { locale: string }) {
           aria-label={`${personaT(persona)} · ${nav('navigation')}`}
           className="ms-4 hidden items-center gap-1 md:flex"
         >
-          {navItemsFor(persona).map((item) => (
+          {navItemsFor(persona)
+            .filter((item) => !item.sidebarOnly)
+            .map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-navy aria-[current=page]:bg-surface aria-[current=page]:text-navy"
+              className="rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:bg-surface hover:text-navy aria-[current=page]:bg-surface aria-[current=page]:text-navy"
             >
               {nav(item.labelKey)}
             </Link>

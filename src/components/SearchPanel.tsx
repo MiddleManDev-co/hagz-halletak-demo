@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { VENUE_AREAS } from '@/lib/venues';
+import { useVenueConfig } from '@/lib/venue-config';
 
 const FIELD_CLASS =
   'w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-navy-3';
@@ -16,6 +17,8 @@ export function SearchPanel() {
   const t = useTranslations('Search');
   const venue = useTranslations('Venue');
   const router = useRouter();
+  const h = useTranslations('Hall');
+  const { search, setSearch } = useVenueConfig();
 
   return (
     <form
@@ -81,6 +84,42 @@ export function SearchPanel() {
           <select id="search-budget" className={FIELD_CLASS}>
             <option>{t('budget_100_180')}</option>
             <option>{t('budget_80_120')}</option>
+          </select>
+        </div>
+
+        <div>
+          <label className={LABEL_CLASS} htmlFor="search-time">
+            {h('search_time')}
+          </label>
+          <select
+            id="search-time"
+            className={FIELD_CLASS}
+            value={search.time}
+            onChange={(event) =>
+              setSearch({ time: event.target.value as typeof search.time })
+            }
+          >
+            <option value="any">{h('any_time')}</option>
+            <option value="evening">{h('slot_evening')} · 8 PM – 1 AM</option>
+            <option value="day">{h('slot_day')} · 1 PM – 6 PM</option>
+          </select>
+        </div>
+
+        <div>
+          <label className={LABEL_CLASS} htmlFor="search-setting">
+            {h('search_setting')}
+          </label>
+          <select
+            id="search-setting"
+            className={FIELD_CLASS}
+            value={search.setting}
+            onChange={(event) =>
+              setSearch({ setting: event.target.value as typeof search.setting })
+            }
+          >
+            <option value="any">{h('any_setting')}</option>
+            <option value="indoor">{h('setting_indoor')}</option>
+            <option value="outdoor">{h('setting_outdoor')}</option>
           </select>
         </div>
 

@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { useDemoState } from '@/lib/demo-state';
 import { venues } from '@/lib/venues';
 import { VenueCard } from './VenueCard';
+import { useVenueConfig } from '@/lib/venue-config';
 
 type Filter = 'all' | 'available' | 'verified' | 'under-150k';
 
@@ -31,13 +32,21 @@ export function ExploreResults() {
   // The legacy "peak date" toggle narrowed results to the busiest date; it is
   // additive to the active filter rather than a filter of its own.
   const [peakOnly, setPeakOnly] = useState(false);
+  const h = useTranslations('Hall');
+  const { search, setSearch } = useVenueConfig();
 
   const results = useMemo(
     () =>
       venues
         .filter(PREDICATES[filter])
-        .filter((venue) => !peakOnly || venue.nextDate === '2027-10-15'),
-    [filter, peakOnly],
+        .filter((venue) => !peakOnly || venue.nextDate === '2027-10-15')
+        .filter(
+          (venue) =>
+            search.setting === 'any' ||
+            venue.setting === search.setting ||
+            venue.setting === 'both',
+        ),
+    [filter, peakOnly, search.setting],
   );
 
   return (
@@ -77,6 +86,29 @@ export function ExploreResults() {
         >
           {t('filter_peak')}
         </button>
+        {(['indoor', 'outdoor'] as const).map((setting) => (
+          <button
+            key={setting}
+            type="button"
+            onClick={() =>
+              setSearch({ setting: search.setting === setting ? 'any' : setting })
+            }
+            aria-pressed={search.setting === setting}
+            className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-paper"
+          >
+            {h(`setting_${setting}`)}
+          </button>
+        ))}
+        {search.time !== 'any' && (
+          <button
+            type="button"
+            onClick={() => setSearch({ time: 'any' })}
+            aria-pressed
+            className="rounded-full border border-navy bg-navy px-3.5 py-1.5 text-sm font-medium text-paper"
+          >
+            {h(`slot_${search.time}`)} ✕
+          </button>
+        )}
       </div>
 
       {results.length === 0 ? (

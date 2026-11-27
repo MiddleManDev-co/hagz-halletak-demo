@@ -18,6 +18,12 @@ import {
   RevenueIntelligenceScreen,
   TourManagerScreen,
 } from '@/components/screens/vision-screens';
+import {
+  VenueInvoice,
+  VenueOffers,
+  VenueSecurityBar,
+  VenueSetup,
+} from '@/components/venue-os/hall-settings';
 import { FutureVisionBanner } from '@/components/FutureVisionBanner';
 import { isFutureVision } from '@/lib/future-routes';
 
@@ -29,6 +35,9 @@ const TABS = {
   visits: VenueVisits,
   bookings: VenueBookings,
   team: VenueTeam,
+  setup: VenueSetup,
+  offers: VenueOffers,
+  invoice: VenueInvoice,
   'business-center': BusinessCenterScreen,
   'revenue-intelligence': RevenueIntelligenceScreen,
   'action-center': ActionCenterScreen,
@@ -60,6 +69,7 @@ export default function VenueOsPage({
     <>
       {isFutureVision(`venue-os/${key}`) && <FutureVisionBanner />}
       <DashboardShell locale={locale} persona="venue">
+        <VenueSecurityBar />
         <View />
       </DashboardShell>
     </>

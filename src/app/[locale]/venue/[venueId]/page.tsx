@@ -1,5 +1,4 @@
 import { use } from 'react';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
@@ -9,23 +8,16 @@ import { AvailabilityCalendar } from '@/components/AvailabilityCalendar';
 import { VenueBookingPanel } from '@/components/VenueBookingPanel';
 import { ShortlistButton } from '@/components/ShortlistButton';
 import { routing } from '@/i18n/routing';
+import { getHall } from '@/lib/catalog';
+import { VenueGallery } from '@/components/hall/VenueGallery';
+import { HallFacts } from '@/components/hall/HallFacts';
+import { EventBuilder } from '@/components/hall/EventBuilder';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     venues.map((venue) => ({ locale, venueId: venue.id })),
   );
 }
-
-const PACKAGES = [
-  ['package_essential', 'package_hall_only', 'package_hall_only_copy', 85000],
-  [
-    'package_popular',
-    'package_wedding_plus',
-    'package_wedding_plus_copy',
-    145000,
-  ],
-  ['package_premium', 'package_signature', 'package_signature_copy', 195000],
-] as const;
 
 export default function VenuePage({
   params,
@@ -36,10 +28,12 @@ export default function VenuePage({
   setRequestLocale(locale);
 
   const venue = getVenue(venueId);
-  if (!venue) notFound();
+  const hall = getHall(venueId);
+  if (!venue || !hall) notFound();
 
   const t = useTranslations('VenueDetail');
   const v = useTranslations('Venue');
+  const h = useTranslations('Hall');
   const format = useFormatter();
 
   return (
@@ -54,36 +48,8 @@ export default function VenuePage({
         {venue.name}
       </nav>
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-[2fr_1fr]">
-        <div className="relative aspect-16/9 overflow-hidden rounded-md">
-          <Image
-            src={venue.photo}
-            alt={venue.name}
-            fill
-            priority
-            sizes="(min-width: 640px) 66vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="grid gap-2">
-          {venues
-            .filter((other) => other.id !== venue.id)
-            .slice(0, 2)
-            .map((other) => (
-              <div
-                key={other.id}
-                className="relative hidden aspect-16/9 overflow-hidden rounded-md sm:block"
-              >
-                <Image
-                  src={other.photo}
-                  alt=""
-                  fill
-                  sizes="33vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-        </div>
+      <div className="mt-4">
+        <VenueGallery name={venue.name} photos={hall.photos} />
       </div>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
@@ -130,7 +96,9 @@ export default function VenuePage({
 
           <section id="facilities" className="mt-7">
             <h2 className="text-lg font-bold text-navy">{t('about_heading')}</h2>
-            <p className="mt-2 text-sm text-muted">{t('about_copy')}</p>
+            <div className="mt-2">
+              <HallFacts hall={hall} />
+            </div>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {venue.features.map((feature) => (
                 <li
@@ -154,29 +122,6 @@ export default function VenuePage({
               {t('availability_hint')}
             </p>
             <AvailabilityCalendar />
-          </section>
-
-          <section id="packages" className="mt-9">
-            <h2 className="text-lg font-bold text-navy">
-              {t('packages_heading')}
-            </h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {PACKAGES.map(([badge, name, copy, price]) => (
-                <article
-                  key={name}
-                  className="rounded-md border border-line bg-paper p-4 shadow-card"
-                >
-                  <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-muted">
-                    {t(badge)}
-                  </span>
-                  <h3 className="mt-3 font-bold text-navy">{t(name)}</h3>
-                  <strong className="mt-1 block text-navy">
-                    {v('price', { value: format.number(price) })}
-                  </strong>
-                  <p className="mt-1 text-sm text-muted">{t(copy)}</p>
-                </article>
-              ))}
-            </div>
           </section>
 
           <section id="reviews" className="mt-9">
@@ -205,6 +150,12 @@ export default function VenuePage({
 
         <VenueBookingPanel venue={venue} />
       </div>
+
+      <section id="packages" className="mt-10 scroll-mt-20 border-t border-line pt-8">
+        <h2 className="text-xl font-bold text-navy">{h('builder_heading')}</h2>
+        <p className="mt-1 text-sm text-muted">{h('builder_sub')}</p>
+        <EventBuilder hallId={hall.id} />
+      </section>
     </main>
   );
 }

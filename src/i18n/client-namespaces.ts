@@ -32,6 +32,8 @@ export const CLIENT_NAMESPACES = [
   'Economics',
   'Pilot',
   'PersonaUi',
+  // Event builder, hall settings, offers and invoice editing are interactive.
+  'Hall',
 ] as const satisfies readonly Namespace[];
 
 export function pickClientMessages(

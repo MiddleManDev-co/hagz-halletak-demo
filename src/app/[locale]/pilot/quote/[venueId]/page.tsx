@@ -1,20 +1,18 @@
 import { use } from 'react';
 import { notFound } from 'next/navigation';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getVenue, venues } from '@/lib/venues';
 import { Callout, FlowList, Panel, StatusPill } from '@/components/pilot-ui';
+import { SelectionSummary } from '@/components/hall/SelectionSummary';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     venues.map((venue) => ({ locale, venueId: venue.id })),
   );
 }
-
-/** The agreed price the venue responds with, from `quotePage()`. */
-const FINAL_QUOTE = 148000;
 
 /** Ported from `quotePage()` in dawwar-pilot.js. */
 export default function PilotQuotePage({
@@ -29,8 +27,6 @@ export default function PilotQuotePage({
   if (!venue) notFound();
 
   const t = useTranslations('Pilot');
-  const v = useTranslations('Venue');
-  const format = useFormatter();
 
   return (
     <main className="mx-auto max-w-(--container-page) px-5 py-8">
@@ -45,21 +41,7 @@ export default function PilotQuotePage({
             {t('15_october_2027_is_available_the_venue')}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-baseline gap-2">
-            <strong className="text-3xl font-bold text-navy">
-              {v('price', { value: format.number(FINAL_QUOTE) })}
-            </strong>
-            <small className="text-sm text-muted">
-              {t('final_agreed_venue_price')}
-            </small>
-          </div>
-
-          <div className="mt-4 rounded-md border border-line bg-ivory p-4">
-            <strong className="block text-navy">{t('wedding_plus')}</strong>
-            <p className="mt-1 text-sm text-muted">
-              {t('300_guests_buffet_dj_decoration_parking')}
-            </p>
-          </div>
+          <SelectionSummary hallId={venue.id} source="invoice" />
 
           <Callout>
             <strong>{t('pilot_payment_model')}</strong>{' '}
