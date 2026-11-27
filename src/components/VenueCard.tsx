@@ -86,7 +86,9 @@ export function VenueCard({ venue }: { venue: Venue }) {
           <li className="rounded-full bg-status-blue-bg px-2.5 py-1 text-xs font-semibold text-status-blue">
             {h(`setting_${venue.setting}`)}
           </li>
-          {venue.features.map((feature) => (
+          {venue.features
+            .filter((feature) => feature !== 'indoor' && feature !== 'outdoor')
+            .map((feature) => (
             <li
               key={feature}
               className="rounded-full bg-surface px-2.5 py-1 text-xs text-muted"
