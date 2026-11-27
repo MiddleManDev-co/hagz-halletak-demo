@@ -44,11 +44,12 @@ export const PERSONA_NAV: Record<Persona, NavItem[]> = {
     { href: '/admin/venues', icon: '▦', labelKey: 'venues' },
     { href: '/admin/bookings', icon: '◎', labelKey: 'bookings' },
     { href: '/admin/support', icon: '✉', labelKey: 'support' },
-    { href: '/admin/economics', icon: '₤', labelKey: 'platform_economics' },
+    { href: '/admin/economics', icon: '₤', labelKey: 'platform_economics', sidebarOnly: true },
     {
       href: '/admin/marketplace-health',
       icon: '◎',
       labelKey: 'market_health',
+      sidebarOnly: true,
     },
   ],
   investor: [
